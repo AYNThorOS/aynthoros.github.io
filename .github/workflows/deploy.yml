@@ -43,6 +43,8 @@ jobs:
           repository: ${{ env.WEBSITE_REPO }}
           ref: ${{ inputs.ref || 'main' }}
           path: site
+          # The website repository is private: a read-only deploy key of it.
+          ssh-key: ${{ secrets.WEBSITE_DEPLOY_KEY }}
           persist-credentials: false
 
       - name: Is this commit already live?
