@@ -47,8 +47,8 @@ jobs:
           ssh-key: ${{ secrets.WEBSITE_DEPLOY_KEY }}
           persist-credentials: false
 
-      # The release notes and the analytics collector are public, in AYNThorOS/thoros-public: the
-      # website pins a commit of it as the thoros-public/ submodule, fetched over https without a key.
+      # The release notes are public, in AYNThorOS/thoros-public: the website pins a commit of it
+      # as the thoros-public/ submodule, fetched over https without a key.
       - name: Check out its public submodule
         run: git -C site submodule update --init
 
