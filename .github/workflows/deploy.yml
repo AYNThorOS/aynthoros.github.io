@@ -1,5 +1,5 @@
-# Builds the Thor OS website from AYNThorOS/thoros-website and publishes it at
-# https://aynthoros.github.io. Only this repository can serve the organisation's root
+# Builds the Thor OS website from AYNThorOS/thoros-website (with its thoros-public submodule) and
+# publishes it at https://aynthoros.github.io. Only this repository can serve the organisation's root
 # address, so it holds no site code: it checks the website out, runs its checks, builds it
 # with analytics on, and deploys the result.
 #
@@ -46,6 +46,11 @@ jobs:
           # The website repository is private: a read-only deploy key of it.
           ssh-key: ${{ secrets.WEBSITE_DEPLOY_KEY }}
           persist-credentials: false
+
+      # The release notes and the analytics collector are public, in AYNThorOS/thoros-public: the
+      # website pins a commit of it as the thoros-public/ submodule, fetched over https without a key.
+      - name: Check out its public submodule
+        run: git -C site submodule update --init
 
       - name: Is this commit already live?
         id: live
